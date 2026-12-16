@@ -103,11 +103,17 @@
     'এলপিআর-এ থাকলে কী নিয়ম?',
   ];
 
-  /* ---------------- উত্তরের ফাঁকে ফেসবুক ফলো / ভাড়া হবে কার্ড ----------------
+  /* ---------------- উত্তরের ফাঁকে ফেসবুক ফলো / ছবির বিজ্ঞাপন ----------------
      ৩য় উত্তরের পর ফেসবুক, তারপর প্রতি ৩টি উত্তর পরপর পালা করে বিজ্ঞাপন ও ফেসবুক।
      ফেসবুকে ফলো বোতাম একবার চাপলে আর ফেসবুক কার্ড আসবে না, শুধু বিজ্ঞাপন। */
   const COUNT_KEY = 'jsi2026_ai_answers';
   const FB_DONE = 'jsi2026_fb_followed';
+  function adOn() {
+    const A = SITE_CONFIG.ad;
+    if (!A || !A.image) return false;
+    if (A.until && Date.now() > new Date(A.until + 'T23:59:59+06:00').getTime()) return false;
+    return true;
+  }
   function nextPromo() {
     let n = 0;
     try { n = Number(localStorage.getItem(COUNT_KEY) || 0) + 1; localStorage.setItem(COUNT_KEY, String(n)); } catch (e) { return null; }
@@ -115,7 +121,7 @@
     let followed = false; try { followed = !!localStorage.getItem(FB_DONE); } catch (e) {}
     const wantFb = (n / 3) % 2 === 1;
     if (wantFb && SITE_CONFIG.facebook && !followed) return 'fb';
-    return SITE_CONFIG.ad ? 'ad' : null;
+    return adOn() ? 'ad' : null;
   }
   function promoHTML(kind) {
     if (kind === 'fb' && SITE_CONFIG.facebook) return `
@@ -124,13 +130,15 @@
           <div><b>উত্তরগুলো কাজে লাগছে?</b><small>জেএসআই সংশোধনী, বকেয়া ও নতুন আপডেট সবার আগে পেতে ফেসবুকে ফলো করুন</small></div></div>
         <a class="ap-btn fb" href="${SITE_CONFIG.facebook.url}" target="_blank" rel="noopener" data-fb-follow>ফেসবুকে ফলো করুন</a>
       </div>`;
-    if (kind === 'ad' && SITE_CONFIG.ad) return `
-      <a class="ai-promo vh" href="${SITE_CONFIG.ad.url}" target="_blank" rel="noopener">
-        <span class="ap-tag">বিজ্ঞাপন</span>
-        <div class="ap-row"><img src="assets/img/varahobey-logo.png" alt="" width="40" height="40" />
-          <div><b>${esc(SITE_CONFIG.ad.title)}</b><small>${esc(SITE_CONFIG.ad.tagline)}</small></div></div>
-        <span class="ap-btn vh">${esc(SITE_CONFIG.ad.cta || 'ওয়েবসাইট দেখুন')} →</span>
-      </a>`;
+    if (kind === 'ad' && adOn()) {
+      const A = SITE_CONFIG.ad;
+      const url = `https://wa.me/${A.whatsapp}?text=${encodeURIComponent(A.message || '')}`;
+      return `
+      <div class="ai-promo vh ai-promo-img">
+        <a class="img-wrap" href="${url}" target="_blank" rel="noopener"><img src="${A.image}" alt="${esc(A.alt)}" width="760" height="760" loading="lazy" /><span class="ap-tag">বিজ্ঞাপন</span></a>
+        <a class="ap-btn vh" href="${url}" target="_blank" rel="noopener">${esc(A.cta)} →</a>
+      </div>`;
+    }
     return '';
   }
 

@@ -178,18 +178,12 @@
     } else { $('#devWa').hidden = true; $('#footWa').hidden = true; }
     if (SITE_CONFIG.facebook) { $('#devFb').href = $('#footFb').href = SITE_CONFIG.facebook.url; }
     else { $('#devFb').hidden = true; $('#footFb').hidden = true; }
-    $('#ad-title').textContent = SITE_CONFIG.ad.title;
-    $('#ad-tag').textContent = SITE_CONFIG.ad.tagline;
-    $('#ad-feats').innerHTML = (SITE_CONFIG.ad.features || []).map(f => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>${esc(f)}</li>`).join('');
-    $('#ad-cta').textContent = SITE_CONFIG.ad.cta;
-    $('#ad').href = SITE_CONFIG.ad.url || '#';
-    if (SITE_CONFIG.ad2) {
-      $('#ad2-title').textContent = SITE_CONFIG.ad2.title;
-      $('#ad2-sub').textContent = SITE_CONFIG.ad2.subtitle;
-      $('#ad2-tag').textContent = SITE_CONFIG.ad2.tagline;
-      $('#ad2-feats').innerHTML = (SITE_CONFIG.ad2.features || []).map(f => `<li>${esc(f)}</li>`).join('');
-      $('#ad2').href = SITE_CONFIG.ad2.url;
-    } else { $('#ad2').hidden = true; }
+    if (adOn()) {
+      $('#adImg').src = SITE_CONFIG.ad.image; $('#adImg').alt = SITE_CONFIG.ad.alt;
+      $('#adImgLink').href = $('#adImgCta').href = adUrl();
+      $('#adImgCta').textContent = SITE_CONFIG.ad.cta + ' →';
+      $('#ad').hidden = false;
+    }
     setupInstall();
     setupShare();
     setupPicker();
@@ -1176,24 +1170,42 @@
     if (a && SITE_CONFIG.facebook && a.href === SITE_CONFIG.facebook.url) { try { localStorage.setItem('jsi2026_fb_followed', '1'); } catch (er) {} }
   });
 
-  /* ---------------- হিসাবের ফলাফলের ভেতরে "ভাড়া হবে" কার্ড ----------------
-     প্রতিবার হিসাবে ৬০% সম্ভাবনায় দেখায়; × চাপলে ৩ ঘণ্টা আর দেখাবে না। */
+  /* ---------------- বিজ্ঞাপন (ছবি): টিআইএন / ই-রিটার্ন সহায়তা ----------------
+     তারিখ পেরোলে (SITE_CONFIG.ad.until) নিজে থেকেই বন্ধ হয়ে যায়। */
+  function adOn() {
+    const A = SITE_CONFIG.ad;
+    if (!A || !A.image) return false;
+    if (A.until && Date.now() > new Date(A.until + 'T23:59:59+06:00').getTime()) return false;
+    return true;
+  }
+  function adUrl() {
+    const A = SITE_CONFIG.ad;
+    return `https://wa.me/${A.whatsapp}?text=${encodeURIComponent(A.message || '')}`;
+  }
+  function adHook() {
+    const h = (SITE_CONFIG.ad.hooks || []); if (!h.length) return { t: '', s: '' };
+    let i = 0;
+    try { i = Number(localStorage.getItem('jsi2026_adhook') || 0); localStorage.setItem('jsi2026_adhook', String(i + 1)); } catch (e) {}
+    return h[i % h.length];
+  }
+
+  /* হিসাবের ফলাফলের ভেতরে ছোট কার্ড: প্রতিবার ৫০% সম্ভাবনায়; × চাপলে ৩ ঘণ্টা আর দেখাবে না। */
   const INL_AD_KEY = 'jsi2026_inlad_closed';
   function inlineAd() {
-    if (!SITE_CONFIG.ad) return '';
+    if (!adOn()) return '';
     try { if (Date.now() - Number(localStorage.getItem(INL_AD_KEY) || 0) < 3 * 3600 * 1000) return ''; } catch (e) {}
-    if (Math.random() > 0.6) return '';
-    const A = SITE_CONFIG.ad;
+    if (Math.random() > 0.5) return '';
+    const A = SITE_CONFIG.ad, H = adHook();
     return `
     <div class="inl-ad">
       <button type="button" class="inl-ad-x" aria-label="বিজ্ঞাপন বন্ধ করুন">×</button>
-      <a href="${A.url}" target="_blank" rel="noopener">
+      <a href="${adUrl()}" target="_blank" rel="noopener">
         <span class="inl-ad-tag">বিজ্ঞাপন</span>
         <div class="inl-ad-row">
-          <img src="assets/img/varahobey-logo.png" alt="ভাড়া হবে লোগো" width="46" height="46" loading="lazy" />
-          <div><b>${A.title}</b><small>${A.tagline}</small></div>
+          <img src="${A.image}" alt="${esc(A.alt)}" width="84" height="84" loading="lazy" />
+          <div><b>${esc(H.t)}</b><small>${esc(H.s)}</small></div>
         </div>
-        <span class="inl-ad-go">${A.cta || 'ওয়েবসাইট দেখুন'} →</span>
+        <span class="inl-ad-go">${esc(A.cta)} →</span>
       </a>
     </div>`;
   }
@@ -1205,29 +1217,28 @@
     document.querySelectorAll('.inl-ad').forEach(el => { el.classList.add('bye'); setTimeout(() => el.remove(), 260); });
   });
 
-  /* ---------------- "ভাড়া হবে" পপআপ (মাঝে মাঝে) ----------------
-     হিসাব বোতাম চাপার কয়েক সেকেন্ড পর, অথবা সাইটে কিছুক্ষণ থাকার পর।
-     ৬ ঘণ্টায় সর্বোচ্চ একবার; অন্য কোনো শিট/পপআপ খোলা থাকলে দেখাবে না। */
+  /* ছবির পপআপ (মাঝে মাঝে): হিসাব বোতাম চাপার কয়েক সেকেন্ড পর, অথবা সাইটে কিছুক্ষণ থাকার পর।
+     ৪ ঘণ্টায় সর্বোচ্চ একবার; অন্য কোনো শিট/পপআপ খোলা থাকলে দেখাবে না। */
   const AD_POP_KEY = 'jsi2026_adpop_at';
-  const AD_POP_GAP = 6 * 3600 * 1000;
+  const AD_POP_GAP = 4 * 3600 * 1000;
   function busyScreen() {
     return !!document.querySelector('.fb-pop-wrap:not([hidden]), .ai-sheet.show, .ai-sheet.open, #overlay.show') ||
       ['#pickSheet', '#shareSheet', '#aiSheet'].some(sel => { const el = $(sel); return el && !el.hidden && el.offsetParent !== null; });
   }
   function maybeAdPop() {
-    if (!SITE_CONFIG.ad || document.hidden || busyScreen()) return;
+    if (!adOn() || document.hidden || busyScreen()) return;
     try {
       const last = Number(localStorage.getItem(AD_POP_KEY) || 0);
       if (Date.now() - last < AD_POP_GAP) return;
       localStorage.setItem(AD_POP_KEY, String(Date.now()));
     } catch (e) { return; }
     const pop = $('#adPop'); if (!pop) return;
-    $('#adPopTitle').textContent = SITE_CONFIG.ad.title;
-    $('#adPopTag').textContent = SITE_CONFIG.ad.tagline;
-    $('#adPopGo').href = SITE_CONFIG.ad.url;
-    $('#adPopGo').textContent = SITE_CONFIG.ad.cta || 'ওয়েবসাইট দেখুন';
+    const A = SITE_CONFIG.ad;
+    $('#adPopImg').src = A.image; $('#adPopImg').alt = A.alt;
+    $('#adPopImgLink').href = $('#adPopGo').href = adUrl();
+    $('#adPopGo').textContent = A.cta;
     const close = () => { pop.classList.remove('show'); setTimeout(() => { pop.hidden = true; }, 250); };
-    $('#adPopX').onclick = close; $('#adPopLater').onclick = close; $('#adPopGo').onclick = close;
+    $('#adPopX').onclick = close; $('#adPopLater').onclick = close; $('#adPopGo').onclick = close; $('#adPopImgLink').onclick = close;
     pop.onclick = e => { if (e.target === pop) close(); };
     pop.hidden = false; requestAnimationFrame(() => pop.classList.add('show'));
   }

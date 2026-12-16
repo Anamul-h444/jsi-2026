@@ -320,25 +320,10 @@
     </button>
   </div>
 
-  <a class="ad" id="ad" target="_blank" rel="noopener">
-    <span class="tag">বিজ্ঞাপন</span>
-    <div class="row">
-      <img class="ad-logo" src="assets/img/varahobey-logo.png" alt="ভাড়া হবে লোগো" width="58" height="58" />
-      <div><h4 id="ad-title">ভাড়া হবে</h4><p id="ad-tag"></p></div>
-    </div>
-    <ul class="ad-feats" id="ad-feats"></ul>
-    <span class="go"><span id="ad-cta">ওয়েবসাইট দেখুন</span> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg></span>
-  </a>
-
-  <a class="ad ad2" id="ad2" target="_blank" rel="noopener">
-    <span class="tag soon">শীঘ্রই আসছে</span>
-    <div class="row">
-      <div class="ad2-ic"><img src="assets/img/niyontrok-crest.svg" alt="নিয়ন্ত্রক লোগো" width="40" height="45" /></div>
-      <div><h4 id="ad2-title"></h4><p id="ad2-sub" class="ad2-sub"></p></div>
-    </div>
-    <p id="ad2-tag" class="ad2-tag"></p>
-    <ul class="ad2-feats" id="ad2-feats"></ul>
-  </a>
+  <div class="ad-img" id="ad" hidden>
+    <a id="adImgLink" class="img-wrap" target="_blank" rel="noopener"><img id="adImg" width="760" height="760" loading="lazy" alt="" /><span class="ai-tagpill">বিজ্ঞাপন</span></a>
+    <a class="ad-img-cta" id="adImgCta" target="_blank" rel="noopener"></a>
+  </div>
 
   <footer class="footer">
     <img class="dev-photo" src="assets/img/developer-full.jpg" alt="এনামুল হক" width="100" height="127" loading="lazy" />
@@ -419,16 +404,12 @@
   </div>
 </div>
 <div class="fb-pop-wrap" id="adPop" hidden>
-  <div class="fb-pop ad-pop" role="dialog" aria-modal="true" aria-labelledby="adPopTitle">
+  <div class="fb-pop ad-pop" role="dialog" aria-modal="true" aria-label="বিজ্ঞাপন">
     <button type="button" class="fb-pop-x" id="adPopX" aria-label="বন্ধ করুন">×</button>
     <span class="ap-tag">বিজ্ঞাপন</span>
-    <div class="ad-pop-head">
-      <img src="assets/img/varahobey-logo.png" alt="ভাড়া হবে লোগো" width="56" height="56" />
-      <h4 id="adPopTitle">ভাড়া হবে</h4>
-    </div>
-    <p id="adPopTag"></p>
+    <a id="adPopImgLink" target="_blank" rel="noopener"><img id="adPopImg" alt="" width="760" height="760" /></a>
     <div class="fb-pop-btns">
-      <a class="fb-btn ad-go" id="adPopGo" target="_blank" rel="noopener">ওয়েবসাইট দেখুন</a>
+      <a class="fb-btn ad-go" id="adPopGo" target="_blank" rel="noopener"></a>
       <button type="button" class="fb-later" id="adPopLater">পরে</button>
     </div>
   </div>
