@@ -108,11 +108,14 @@
      ফেসবুকে ফলো বোতাম একবার চাপলে আর ফেসবুক কার্ড আসবে না, শুধু বিজ্ঞাপন। */
   const COUNT_KEY = 'jsi2026_ai_answers';
   const FB_DONE = 'jsi2026_fb_followed';
-  function adOn() {
-    const A = SITE_CONFIG.ad;
-    if (!A || !A.image) return false;
-    if (A.until && Date.now() > new Date(A.until + 'T23:59:59+06:00').getTime()) return false;
-    return true;
+  function activeAds() {
+    return (SITE_CONFIG.ads || []).filter(A => A.image && !(A.until && Date.now() > new Date(A.until + 'T23:59:59+06:00').getTime()));
+  }
+  function pickAd() {
+    const L = activeAds(); if (!L.length) return null;
+    let i = 0;
+    try { i = Number(localStorage.getItem('jsi2026_adrot') || 0); localStorage.setItem('jsi2026_adrot', String(i + 1)); } catch (e) {}
+    return L[i % L.length];
   }
   function nextPromo() {
     let n = 0;
@@ -121,18 +124,20 @@
     let followed = false; try { followed = !!localStorage.getItem(FB_DONE); } catch (e) {}
     const wantFb = (n / 3) % 2 === 1;
     if (wantFb && SITE_CONFIG.facebook && !followed) return 'fb';
-    return adOn() ? 'ad' : null;
+    return activeAds().length ? 'ad' : null;
   }
-  function promoHTML(kind) {
+  function promoHTML(m) {
+    const kind = m.kind;
     if (kind === 'fb' && SITE_CONFIG.facebook) return `
       <div class="ai-promo fb">
         <div class="ap-row"><span class="ap-ic fb">f</span>
           <div><b>উত্তরগুলো কাজে লাগছে?</b><small>জেএসআই সংশোধনী, বকেয়া ও নতুন আপডেট সবার আগে পেতে ফেসবুকে ফলো করুন</small></div></div>
         <a class="ap-btn fb" href="${SITE_CONFIG.facebook.url}" target="_blank" rel="noopener" data-fb-follow>ফেসবুকে ফলো করুন</a>
       </div>`;
-    if (kind === 'ad' && adOn()) {
-      const A = SITE_CONFIG.ad;
-      const url = `https://wa.me/${A.whatsapp}?text=${encodeURIComponent(A.message || '')}`;
+    if (kind === 'ad') {
+      const A = activeAds().find(x => x.id === m.ad);
+      if (!A) return '';
+      const url = A.url || `https://wa.me/${A.whatsapp}?text=${encodeURIComponent(A.message || '')}`;
       return `
       <div class="ai-promo vh ai-promo-img">
         <a class="img-wrap" href="${url}" target="_blank" rel="noopener"><img src="${A.image}" alt="${esc(A.alt)}" width="760" height="760" loading="lazy" /><span class="ap-tag">বিজ্ঞাপন</span></a>
@@ -154,7 +159,7 @@
         </div>`;
       body.querySelectorAll('.ai-sugg button').forEach(b => b.addEventListener('click', () => { $('#aiQ').value = b.textContent; send(); }));
     } else {
-      body.innerHTML = history.map(m => m.role === 'promo' ? promoHTML(m.kind)
+      body.innerHTML = history.map(m => m.role === 'promo' ? promoHTML(m)
         : m.role === 'user'
         ? `<div class="ai-msg me">${esc(m.text)}</div>`
         : `<div class="ai-msg bot${m.err ? ' err' : ''}">${md(m.text)}</div>`).join('') +
@@ -217,7 +222,7 @@
       useQuota();
       history.push({ role: 'model', text: a });
       const promo = nextPromo();
-      if (promo) history.push({ role: 'promo', kind: promo });
+      if (promo) { const pa = promo === 'ad' ? pickAd() : null; history.push({ role: 'promo', kind: promo, ad: pa ? pa.id : undefined }); }
     } catch (e) {
       history.push({ role: 'model', text: errText(e), err: true });
     } finally {

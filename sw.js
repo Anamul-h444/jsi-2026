@@ -16,6 +16,7 @@ const CORE = [
   './assets/img/icon-192.png',
   './assets/img/developer-full.jpg',
   './assets/img/ad-tin-return.jpg',
+  './assets/img/ad-eshop.jpg',
   './assets/img/og-image-v2.jpg',
   './assets/js/counter.js',
   './assets/js/ai.js',

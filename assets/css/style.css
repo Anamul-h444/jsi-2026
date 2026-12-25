@@ -812,6 +812,7 @@ body.ai-open .ai-fab, body.retired-print .ai-fab { display: none; }
 
 
 /* ===== ছবির বিজ্ঞাপন (টিআইএন / ই-রিটার্ন) ===== */
+.ad-img + .ad-img { margin-top: 14px; }
 .ad-img { position: relative; margin: 18px 0 10px; border-radius: 20px; overflow: hidden; border: 1px solid rgba(243,181,48,.35); background: #103b2e; box-shadow: 0 10px 30px rgba(0,0,0,.28); }
 .ad-img[hidden] { display: none; }
 

@@ -178,12 +178,11 @@
     } else { $('#devWa').hidden = true; $('#footWa').hidden = true; }
     if (SITE_CONFIG.facebook) { $('#devFb').href = $('#footFb').href = SITE_CONFIG.facebook.url; }
     else { $('#devFb').hidden = true; $('#footFb').hidden = true; }
-    if (adOn()) {
-      $('#adImg').src = SITE_CONFIG.ad.image; $('#adImg').alt = SITE_CONFIG.ad.alt;
-      $('#adImgLink').href = $('#adImgCta').href = adUrl();
-      $('#adImgCta').textContent = SITE_CONFIG.ad.cta + ' →';
-      $('#ad').hidden = false;
-    }
+    $('#adList').innerHTML = activeAds().map(A => `
+      <div class="ad-img">
+        <a class="img-wrap" href="${adUrl(A)}" target="_blank" rel="noopener"><img src="${A.image}" alt="${esc(A.alt)}" width="760" height="760" loading="lazy" /><span class="ai-tagpill">বিজ্ঞাপন</span></a>
+        <a class="ad-img-cta" href="${adUrl(A)}" target="_blank" rel="noopener">${esc(A.cta)} →</a>
+      </div>`).join('');
     setupInstall();
     setupShare();
     setupPicker();
@@ -1170,20 +1169,23 @@
     if (a && SITE_CONFIG.facebook && a.href === SITE_CONFIG.facebook.url) { try { localStorage.setItem('jsi2026_fb_followed', '1'); } catch (er) {} }
   });
 
-  /* ---------------- বিজ্ঞাপন (ছবি): টিআইএন / ই-রিটার্ন সহায়তা ----------------
-     তারিখ পেরোলে (SITE_CONFIG.ad.until) নিজে থেকেই বন্ধ হয়ে যায়। */
-  function adOn() {
-    const A = SITE_CONFIG.ad;
-    if (!A || !A.image) return false;
-    if (A.until && Date.now() > new Date(A.until + 'T23:59:59+06:00').getTime()) return false;
-    return true;
+  /* ---------------- বিজ্ঞাপন (ছবি) ----------------
+     SITE_CONFIG.ads-এর সবগুলো পালা করে দেখায়; তারিখ (until) পেরোলে নিজে থেকেই বাদ পড়ে। */
+  function activeAds() {
+    return (SITE_CONFIG.ads || []).filter(A => A.image && !(A.until && Date.now() > new Date(A.until + 'T23:59:59+06:00').getTime()));
   }
-  function adUrl() {
-    const A = SITE_CONFIG.ad;
-    return `https://wa.me/${A.whatsapp}?text=${encodeURIComponent(A.message || '')}`;
+  function adUrl(A) {
+    return A.url || `https://wa.me/${A.whatsapp}?text=${encodeURIComponent(A.message || '')}`;
   }
-  function adHook() {
-    const h = (SITE_CONFIG.ad.hooks || []); if (!h.length) return { t: '', s: '' };
+  /* পরের বিজ্ঞাপন (পালা করে) */
+  function nextAd() {
+    const L = activeAds(); if (!L.length) return null;
+    let i = 0;
+    try { i = Number(localStorage.getItem('jsi2026_adrot') || 0); localStorage.setItem('jsi2026_adrot', String(i + 1)); } catch (e) {}
+    return L[i % L.length];
+  }
+  function adHook(A) {
+    const h = A.hooks || []; if (!h.length) return { t: '', s: '' };
     let i = 0;
     try { i = Number(localStorage.getItem('jsi2026_adhook') || 0); localStorage.setItem('jsi2026_adhook', String(i + 1)); } catch (e) {}
     return h[i % h.length];
@@ -1192,14 +1194,14 @@
   /* হিসাবের ফলাফলের ভেতরে ছোট কার্ড: প্রতিবার ৫০% সম্ভাবনায়; × চাপলে ৩ ঘণ্টা আর দেখাবে না। */
   const INL_AD_KEY = 'jsi2026_inlad_closed';
   function inlineAd() {
-    if (!adOn()) return '';
+    if (!activeAds().length) return '';
     try { if (Date.now() - Number(localStorage.getItem(INL_AD_KEY) || 0) < 3 * 3600 * 1000) return ''; } catch (e) {}
     if (Math.random() > 0.5) return '';
-    const A = SITE_CONFIG.ad, H = adHook();
+    const A = nextAd(), H = adHook(A);
     return `
     <div class="inl-ad">
       <button type="button" class="inl-ad-x" aria-label="বিজ্ঞাপন বন্ধ করুন">×</button>
-      <a href="${adUrl()}" target="_blank" rel="noopener">
+      <a href="${adUrl(A)}" target="_blank" rel="noopener">
         <span class="inl-ad-tag">বিজ্ঞাপন</span>
         <div class="inl-ad-row">
           <img src="${A.image}" alt="${esc(A.alt)}" width="84" height="84" loading="lazy" />
@@ -1226,16 +1228,16 @@
       ['#pickSheet', '#shareSheet', '#aiSheet'].some(sel => { const el = $(sel); return el && !el.hidden && el.offsetParent !== null; });
   }
   function maybeAdPop() {
-    if (!adOn() || document.hidden || busyScreen()) return;
+    if (!activeAds().length || document.hidden || busyScreen()) return;
     try {
       const last = Number(localStorage.getItem(AD_POP_KEY) || 0);
       if (Date.now() - last < AD_POP_GAP) return;
       localStorage.setItem(AD_POP_KEY, String(Date.now()));
     } catch (e) { return; }
     const pop = $('#adPop'); if (!pop) return;
-    const A = SITE_CONFIG.ad;
+    const A = nextAd();
     $('#adPopImg').src = A.image; $('#adPopImg').alt = A.alt;
-    $('#adPopImgLink').href = $('#adPopGo').href = adUrl();
+    $('#adPopImgLink').href = $('#adPopGo').href = adUrl(A);
     $('#adPopGo').textContent = A.cta;
     const close = () => { pop.classList.remove('show'); setTimeout(() => { pop.hidden = true; }, 250); };
     $('#adPopX').onclick = close; $('#adPopLater').onclick = close; $('#adPopGo').onclick = close; $('#adPopImgLink').onclick = close;
