@@ -33,8 +33,15 @@
   <meta name="apple-mobile-web-app-title" content="JSI-2026" />
   <link rel="preload" href="assets/fonts/noto-serif-bengali-bengali-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="assets/fonts/noto-serif-bengali-bengali-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/style.css?v=v2" />
-  <style>#btn-install-top, #installCard, .mode-pick[hidden] { display: none !important; }</style>
+  <link rel="stylesheet" href="assets/css/style.css?v=v3" />
+  <style>#btn-install-top, #installCard, .mode-pick[hidden] { display: none !important; }
+    .sub-pop { text-align: center; }
+    .sub-pop .sub-ic { width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 16px; display: grid; place-items: center; font-size: 24px; background: rgba(212,175,55,.14); color: #e9c46a; }
+    .sub-pop h3 { margin: 0 0 8px; font-size: 18px; }
+    .sub-pop p { margin: 0 0 14px; font-size: 14px; line-height: 1.7; color: var(--dim); }
+    .sub-pop .input { text-align: center; margin-bottom: 6px; }
+    .sub-pop .sub-err { min-height: 20px; font-size: 12.5px; color: #f08a7e; margin-bottom: 8px; }
+    .sub-pop .sub-note { display: block; margin-top: 12px; font-size: 11.5px; line-height: 1.6; color: var(--dim); }</style>
 </head>
 <body>
 
@@ -109,7 +116,7 @@
 
     <div class="notice info">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-      <div>আপনার সব তথ্য শুধু আপনার মোবাইলেই সংরক্ষিত থাকে। কোনো সার্ভারে পাঠানো হয় না।</div>
+      <div>আপনার সব তথ্য শুধু আপনার মোবাইলেই সংরক্ষিত থাকে। কোনো সার্ভারে পাঠানো হয় না; শুধু সাবস্ক্রাইবের জিমেইল ঠিকানা সংরক্ষণ করা হয়।</div>
     </div>
 
     <div class="mode-pick" hidden role="radiogroup" aria-label="আপনি কে">
@@ -414,14 +421,27 @@
     <div id="instBody"></div>
   </div>
 </div>
+<div class="fb-pop-wrap" id="subPop" hidden>
+  <form class="fb-pop sub-pop" id="subForm" role="dialog" aria-modal="true" aria-labelledby="subTitle" novalidate>
+    <button type="button" class="fb-pop-x" id="subX" aria-label="বন্ধ করুন">×</button>
+    <div class="sub-ic">✉</div>
+    <h3 id="subTitle">হিসাব দেখতে সাবস্ক্রাইব করুন</h3>
+    <p>আপনার বেতনের হিসাব প্রস্তুত। হিসাবটি দেখতে অনুগ্রহ করে আগে আপনার জিমেইল ঠিকানা দিয়ে সাবস্ক্রাইব করুন। সাবস্ক্রাইব সম্পন্ন হলেই আপনার হিসাব প্রদর্শিত হবে।</p>
+    <input class="input" id="subEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" required />
+    <div class="sub-err" id="subErr" role="alert"></div>
+    <button type="submit" class="btn btn-primary btn-block" id="subBtn">সাবস্ক্রাইব করে হিসাব দেখুন</button>
+    <small class="sub-note">আপনার জিমেইল শুধু জেএসআই সংক্রান্ত হালনাগাদ জানানোর জন্য সংরক্ষণ করা হবে এবং অন্য কারও সাথে শেয়ার করা হবে না।</small>
+  </form>
+</div>
 <div class="toast" id="toast"></div>
 <div class="overlay" id="overlay"><div class="loader"><div class="spinner"></div><div id="overlay-text">পিডিএফ তৈরি হচ্ছে…</div></div></div>
 <div id="pdf-stage" aria-hidden="true"></div>
 
-<script src="assets/js/data.js?v=v2"></script>
-<script src="assets/js/calc.js?v=v2"></script>
-<script src="vertical/vertical.js?v=v2"></script>
-<script src="vertical/app.js?v=v2"></script>
+<script src="assets/js/data.js?v=v3"></script>
+<script src="assets/js/calc.js?v=v3"></script>
+<script src="vertical/vertical.js?v=v3"></script>
+<script src="vertical/subscribe.js?v=v3"></script>
+<script src="vertical/app.js?v=v3"></script>
 <script src="assets/vendor/html2pdf.bundle.min.js" defer></script>
 <script src="assets/vendor/qrcode-generator.min.js" defer></script>
 </body>

@@ -611,6 +611,11 @@
       out.innerHTML = `<div class="card empty"><div class="em">📝</div><b>এখনো হিসাব করা হয়নি</b><p>"তথ্য" অংশে প্রয়োজনীয় তথ্য দিয়ে নিচের <b>সাবমিট করুন</b> বাটনে চাপুন।</p><button class="btn btn-primary" onclick="document.querySelector('[data-view=input]').click()">তথ্য দিন</button></div>`;
       return false;
     }
+    if (!vIsSub()) {
+      out.innerHTML = vLockedCard();
+      if (fromBtn) vOpenSub(() => { if (calcSalary(true)) { go('salary'); adAfterCalc(); } });
+      return false;
+    }
     const tl = computeTimeline(inp);
     lastTL = tl;
     out.innerHTML = salaryHTML(tl);
@@ -748,6 +753,7 @@
     const inp = collect();
     const errs = validate(inp, true);
     if (errs.length) { if (fromBtn) toast(errs[0]); return false; }
+    if (!vIsSub()) { if (fromBtn) vOpenSub(() => { if (calcPension(true) !== false) adAfterCalc(); }); return false; }
     const tl = computeTimeline(inp);
     const rt = computeRetirement(inp, tl);
     if (!rt.ok) { if (fromBtn) toast(rt.errors[0]); return false; }
@@ -1423,7 +1429,7 @@
       window.scrollTo({ top: keepY, left: 0, behavior: 'instant' });
     }
   }
-  window.__jsiPdf = makePdf;
+  window.__jsiPdf = (t) => vIsSub() ? makePdf(t) : vOpenSub(() => makePdf(t));
 
   /* ---------------- শুরু ---------------- */
   initForm();
