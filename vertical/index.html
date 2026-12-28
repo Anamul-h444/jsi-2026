@@ -35,17 +35,22 @@
   <link rel="preload" href="assets/fonts/noto-serif-bengali-bengali-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/style.css?v=v3" />
   <style>#btn-install-top, #installCard, .mode-pick[hidden] { display: none !important; }
-    .sub-pop { text-align: center; }
-    .sub-pop .sub-ic { width: 52px; height: 52px; margin: 0 auto 10px; border-radius: 16px; display: grid; place-items: center; font-size: 24px; background: rgba(212,175,55,.14); color: #e9c46a; }
-    .sub-google { display: flex; justify-content: center; min-height: 0; color-scheme: light; }
-    .sub-or { display: flex; align-items: center; gap: 10px; margin: 14px 0 12px; font-size: 12px; color: var(--dim); }
-    .sub-or[hidden] { display: none; }
-    .sub-or::before, .sub-or::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-    .sub-pop h3 { margin: 0 0 8px; font-size: 18px; }
-    .sub-pop p { margin: 0 0 14px; font-size: 14px; line-height: 1.7; color: var(--dim); }
-    .sub-pop .input { text-align: center; margin-bottom: 6px; }
-    .sub-pop .sub-err { min-height: 20px; font-size: 12.5px; color: #f08a7e; margin-bottom: 8px; }
-    .sub-pop .sub-note { display: block; margin-top: 12px; font-size: 11.5px; line-height: 1.6; color: var(--dim); }</style>
+    .sub-pop { text-align: center; padding: 28px 22px 20px; border-radius: 26px; border: 1px solid rgba(233,196,106,.28); background: radial-gradient(120% 70% at 50% 0%, rgba(233,196,106,.16), transparent 60%), #13201b; }
+    .sub-pop .sub-ic { width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%; display: grid; place-items: center; color: #1c2416; background: linear-gradient(135deg, #f7dc8b, #c99a2e); box-shadow: 0 0 0 8px rgba(233,196,106,.12), 0 12px 30px rgba(201,154,46,.35); }
+    .sub-pop .sub-ic svg { width: 32px; height: 32px; }
+    .sub-pop h3 { margin: 0 0 6px; font-size: 21px; }
+    .sub-pop p { margin: 0 0 16px; font-size: 14.5px; line-height: 1.7; color: var(--dim); }
+    .sub-list { list-style: none; margin: 0 0 18px; padding: 12px 14px; display: grid; gap: 8px; text-align: left; font-size: 13.5px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--border); }
+    .sub-list li { display: flex; align-items: center; gap: 10px; }
+    .sub-list li::before { content: '✓'; flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #7ee2a8; background: rgba(46,160,110,.18); }
+    .sub-btn { width: 100%; height: 56px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 16px; font: inherit; font-size: 17px; font-weight: 700; color: #1c2416; background: linear-gradient(135deg, #f7dc8b, #d4a838); box-shadow: 0 10px 26px rgba(212,168,56,.35); cursor: pointer; transition: transform .15s, box-shadow .15s; }
+    .sub-btn svg { width: 21px; height: 21px; }
+    .sub-btn:active { transform: scale(.98); box-shadow: 0 6px 16px rgba(212,168,56,.3); }
+    .sub-btn.busy { opacity: .75; cursor: progress; }
+    .sub-pop .sub-err { min-height: 18px; margin: 8px 0 4px; font-size: 12.5px; line-height: 1.6; color: #f08a7e; }
+    .sub-pop .sub-note { display: block; font-size: 11.5px; line-height: 1.7; color: var(--dim); }
+    .sub-pop .sub-note a { color: #e9c46a; }
+  </style>
 </head>
 <body>
 
@@ -426,18 +431,23 @@
   </div>
 </div>
 <div class="fb-pop-wrap" id="subPop" hidden>
-  <form class="fb-pop sub-pop" id="subForm" role="dialog" aria-modal="true" aria-labelledby="subTitle" novalidate>
+  <div class="fb-pop sub-pop" role="dialog" aria-modal="true" aria-labelledby="subTitle">
     <button type="button" class="fb-pop-x" id="subX" aria-label="বন্ধ করুন">×</button>
-    <div class="sub-ic">✉</div>
-    <h3 id="subTitle">হিসাব দেখতে সাবস্ক্রাইব করুন</h3>
-    <p>আপনার বেতনের হিসাব প্রস্তুত। হিসাবটি দেখতে অনুগ্রহ করে আগে আপনার জিমেইল দিয়ে সাবস্ক্রাইব করুন। সাবস্ক্রাইব সম্পন্ন হলেই আপনার হিসাব প্রদর্শিত হবে।</p>
-    <div class="sub-google" id="subGoogle"></div>
-    <div class="sub-or" id="subOr" hidden><span>অথবা জিমেইল লিখুন</span></div>
-    <input class="input" id="subEmail" type="email" inputmode="email" autocomplete="email" placeholder="name@gmail.com" required />
+    <div class="sub-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
+    <h3 id="subTitle">আপনার হিসাব প্রস্তুত</h3>
+    <p>হিসাবটি দেখতে অনুগ্রহ করে সাবস্ক্রাইব করুন।</p>
+    <ul class="sub-list">
+      <li>এক চাপে সাবস্ক্রাইব, কিছু লিখতে হবে না</li>
+      <li>একবার করলেই হবে</li>
+      <li>সম্পূর্ণ ফ্রি</li>
+    </ul>
+    <button type="button" class="sub-btn" id="subBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      <span id="subBtnTxt">সাবস্ক্রাইব করুন</span>
+    </button>
     <div class="sub-err" id="subErr" role="alert"></div>
-    <button type="submit" class="btn btn-primary btn-block" id="subBtn">সাবস্ক্রাইব করে হিসাব দেখুন</button>
-    <small class="sub-note">আপনার জিমেইল শুধু জেএসআই সংক্রান্ত হালনাগাদ জানানোর জন্য সংরক্ষণ করা হবে এবং অন্য কারও সাথে শেয়ার করা হবে না।</small>
-  </form>
+    <small class="sub-note">আপনার গুগল অ্যাকাউন্টের শুধু ইমেইল ঠিকানাটি নেওয়া হবে। <a href="https://anameshop.com/privacy/" target="_blank" rel="noopener">গোপনীয়তা নীতি</a></small>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 <div class="overlay" id="overlay"><div class="loader"><div class="spinner"></div><div id="overlay-text">পিডিএফ তৈরি হচ্ছে…</div></div></div>
@@ -446,7 +456,7 @@
 <script src="assets/js/data.js?v=v3"></script>
 <script src="assets/js/calc.js?v=v3"></script>
 <script src="vertical/vertical.js?v=v5"></script>
-<script src="vertical/subscribe.js?v=v6"></script>
+<script src="vertical/subscribe.js?v=v7"></script>
 <script src="vertical/app.js?v=v3"></script>
 <script src="assets/vendor/html2pdf.bundle.min.js" defer></script>
 <script src="assets/vendor/qrcode-generator.min.js" defer></script>
