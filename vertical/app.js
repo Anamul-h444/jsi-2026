@@ -317,7 +317,7 @@
   }
 
   /* ---------------- শেয়ার ---------------- */
-  const SHARE_TEXT = 'ভার্টিক্যাল সিস্টেমে (পুরোনো স্কেলের যে ধাপ, নতুন স্কেলেও সেই ধাপ) বেতন হলে কত হতো — সরকারি হিসাব নয়, শুধু অনুমান।';
+  const SHARE_TEXT = 'ভার্টিক্যাল সিস্টেমে (চাকরির বছর অনুযায়ী নতুন স্কেলের ধাপ) বেতন হলে কত হতো — সরকারি হিসাব নয়, শুধু অনুমান।';
   const shareUrl = () => location.origin + location.pathname.replace(/index\.html$/, '');
   async function doShare() {
     const url = shareUrl();
@@ -702,9 +702,9 @@
         <span class="v-stamp">সরকারি<br>নয়</span>
       </div>
       <div class="v-meta"><span>${esc(inp.name || '—')}</span><span>${R.name}</span></div>
-      <div class="v-row"><span class="v-no">১</span><div class="v-t"><b>৩০ জুন ২০২৬-এ আহরিত মূল বেতন</b><small>পুরোনো স্কেলের ${bn(fx.step)} নং ধাপ</small></div><span class="v-amt">${tk(inp.oldBasic)}</span></div>
-      <div class="v-row"><span class="v-no">২</span><div class="v-t"><b>নতুন স্কেলের একই ধাপে নির্ধারণ</b><small>নতুন স্কেলের ${bn(fx.step)} নং ধাপ (ভার্টিক্যাল পদ্ধতি)</small></div><span class="v-amt">${tk(fx.fixed)}</span></div>
-      <div class="v-row"><span class="v-no">৩</span><div class="v-t"><b>০১ জুলাই ২০২৬-এর বার্ষিক ইনক্রিমেন্ট</b><small>পরবর্তী ধাপে উন্নীত</small></div><span class="v-amt plus">+ ${tk(tl.newBasic26 - fx.fixed - fx.personal)}</span></div>
+      <div class="v-row"><span class="v-no">১</span><div class="v-t"><b>৩০ জুন ২০২৬-এ আহরিত মূল বেতন</b><small>পুরোনো স্কেল (জেএসআই ০১/২০১৬)</small></div><span class="v-amt">${tk(inp.oldBasic)}</span></div>
+      <div class="v-row"><span class="v-no">২</span><div class="v-t"><b>চাকরির বছর অনুযায়ী নতুন স্কেলে নির্ধারণ</b><small>৩০ জুন ২০২৬ পর্যন্ত চাকরি ${bn(fx.years)} পূর্ণ বছর → নতুন স্কেলের ${bn(fx.step)} নং ধাপ${fx.capped ? ' (স্কেলের সর্বোচ্চ ধাপ)' : ''} (ভার্টিক্যাল পদ্ধতি)</small></div><span class="v-amt">${tk(fx.fixed)}</span></div>
+      <div class="v-row"><span class="v-no">৩</span><div class="v-t"><b>০১ জুলাই ২০২৬-এর বার্ষিক ইনক্রিমেন্ট</b><small>${tl.newBasic26 > fx.fixed ? 'পরবর্তী ধাপে উন্নীত' : 'স্কেলের সর্বোচ্চ ধাপে থাকায় ইনক্রিমেন্ট নেই'}</small></div><span class="v-amt plus">+ ${tk(tl.newBasic26 - fx.fixed - fx.personal)}</span></div>
       <div class="v-total"><span>০১ জুলাই ২০২৬ থেকে নতুন মূল বেতন (ইনক্রিমেন্টসহ)</span><b>${tk(tl.newBasic26)}</b></div>
     </div>
 
@@ -844,7 +844,7 @@
     const today = new Date();
     return `
     <div class="rh">
-      <div><h1>${title}</h1><p><b>সরকারি হিসাব নয়</b> — ভার্টিক্যাল (ধাপ থেকে একই ধাপ) পদ্ধতিতে সম্ভাব্য অঙ্ক · প্রস্তুতের তারিখ: ${bnDate(today)}</p></div>
+      <div><h1>${title}</h1><p><b>সরকারি হিসাব নয়</b> — ভার্টিক্যাল (চাকরির বছর অনুযায়ী ধাপ) পদ্ধতিতে সম্ভাব্য অঙ্ক · প্রস্তুতের তারিখ: ${bnDate(today)}</p></div>
       <div class="devbox"><img src="assets/img/developer-full.jpg" alt="" /><div>ডেভেলপ করেছেন<b>${devNameHTML()}</b>${SITE_CONFIG.developer.title}${devWaPDF()}</div></div>
     </div>
     <div class="info">
@@ -1272,8 +1272,8 @@
       <table class="fixed">
         <tr><th style="width:42%">বিষয়</th><th>বিবরণ</th></tr>
         <tr><td>৩০ জুন ২০২৬-এর মূল বেতন</td><td>${tk(inp.oldBasic)}</td></tr>
-        <tr><td>পুরোনো স্কেলে ধাপ</td><td>${bn(fx.step)} নং</td></tr>
-        <tr><td>নির্ধারিত মূল বেতন</td><td><b>${tk(fx.fixed)}</b> (নতুন স্কেলের ${bn(fx.step)} নং ধাপ)</td></tr>
+        <tr><td>চাকরিকাল (৩০ জুন ২০২৬)</td><td>${bn(fx.years)} পূর্ণ বছর</td></tr>
+        <tr><td>নির্ধারিত মূল বেতন</td><td><b>${tk(fx.fixed)}</b> (নতুন স্কেলের ${bn(fx.step)} নং ধাপ${fx.capped ? ', সর্বোচ্চ ধাপ' : ''})</td></tr>
         <tr><td>০১ জুলাই ২০২৬ ইনক্রিমেন্টসহ</td><td><b>${tk(tl.newBasic26)}</b></td></tr>
         <tr><td>০১ জুলাই ২০২৭ ইনক্রিমেন্টসহ</td><td><b>${tk(tl.periods[2].basic)}</b></td></tr>
         <tr><td>ধাপে ধাপে প্রাপ্যতা</td><td>${R.group === 'JCO' ? 'জেসিও' : 'সার্জেন্ট ও তদনিম্ন'}: জুলাই–ডিসেম্বর ২০২৬ ${bn(tl.tr.p1 * 100)}%, জানুয়ারি–জুন ২০২৭ ${bn(tl.tr.p2 * 100)}%, জুলাই ২০২৭ থেকে ১০০%</td></tr>
