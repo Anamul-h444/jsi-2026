@@ -52,6 +52,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('subForm').addEventListener('submit', submit);
     document.getElementById('subX').onclick = close;
+    document.getElementById('subEmail').addEventListener('input', () => { document.getElementById('subErr').textContent = ''; });
     document.getElementById('subPop').addEventListener('click', e => { if (e.target.id === 'subPop') close(); });
   });
 })();
