@@ -318,7 +318,7 @@
 
   /* ---------------- শেয়ার ---------------- */
   const SHARE_TEXT = 'ভার্টিক্যাল সিস্টেমে (চাকরির বছর অনুযায়ী নতুন স্কেলের ধাপ) বেতন হলে কত হতো — সরকারি হিসাব নয়, শুধু অনুমান।';
-  const shareUrl = () => location.origin + location.pathname.replace(/index\.html$/, '');
+  const shareUrl = () => 'https://anameshop.com/apps/vertical-pay-calculator/';
   async function doShare() {
     const url = shareUrl();
     if (navigator.share) {
