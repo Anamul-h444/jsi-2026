@@ -322,7 +322,7 @@
   async function doShare() {
     const url = shareUrl();
     if (navigator.share) {
-      try { await navigator.share({ title: 'JSI-2026 বেতন ও পেনশন ক্যালকুলেটর', text: SHARE_TEXT, url }); return; }
+      try { await navigator.share({ title: 'ভার্টিক্যাল সিস্টেমে বেতন ক্যালকুলেটর', text: SHARE_TEXT, url }); return; }
       catch (e) { if (e && e.name === 'AbortError') return; }
     }
     const u = encodeURIComponent(url), t = encodeURIComponent(SHARE_TEXT + ' ' + url);
