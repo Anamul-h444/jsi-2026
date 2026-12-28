@@ -6,6 +6,55 @@
   const SB_KEY = 'sb_publishable_vnddcR16EA1oXIhizrE_DA_szNeMdjF';
   const KEY = 'jsi2026_vsub';
   let after = null;
+  const CLIENT_ID = '793423015276-j6dqnur0m1eq1qt89o86j98fd9k9usvo.apps.googleusercontent.com';
+  let gsiReady = false;
+
+  function done(email) {
+    try { localStorage.setItem(KEY, JSON.stringify({ email, at: Date.now() })); } catch (x) {}
+    close();
+    const cb = after; after = null;
+    if (cb) setTimeout(cb, 260);
+  }
+
+  /* গুগলের বোতাম: চাপলে ফোনের জিমেইল বেছে নেওয়া যায়; সার্ভার টোকেন যাচাই করে সেভ করে / আগের সাবস্ক্রাইবার চেনে */
+  async function onGoogle(res) {
+    const err = document.getElementById('subErr');
+    err.textContent = '';
+    try {
+      const r = await fetch(SB_URL + '/functions/v1/google-subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: SB_KEY },
+        body: JSON.stringify({ credential: res.credential }),
+      });
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      done(d.email);
+      const t = document.getElementById('toast');
+      if (t) { t.textContent = d.already ? 'আপনি আগেই সাবস্ক্রাইব করেছেন' : 'সাবস্ক্রাইব সম্পন্ন হয়েছে'; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2600); }
+    } catch (x) {
+      err.textContent = 'সাবস্ক্রাইব সম্পন্ন হয়নি। আবার চেষ্টা করুন।';
+    }
+  }
+
+  function renderGoogle() {
+    const box = document.getElementById('subGoogle');
+    if (!window.google || !google.accounts || !box) return;
+    if (!gsiReady) { google.accounts.id.initialize({ client_id: CLIENT_ID, callback: onGoogle }); gsiReady = true; }
+    box.innerHTML = '';
+    google.accounts.id.renderButton(box, { type: 'standard', theme: 'outline', size: 'large', shape: 'pill', text: 'continue_with', locale: 'bn',
+      width: Math.min(300, box.parentElement.clientWidth - 40) });
+    document.getElementById('subOr').hidden = false;
+  }
+
+  function loadGoogle() {
+    if (window.google && google.accounts) { setTimeout(renderGoogle, 60); return; }
+    if (document.getElementById('gsiScript')) return;
+    const sc = document.createElement('script');
+    sc.id = 'gsiScript'; sc.src = 'https://accounts.google.com/gsi/client'; sc.async = true;
+    sc.onload = renderGoogle;
+    sc.onerror = () => sc.remove();
+    document.head.appendChild(sc);
+  }
 
   window.vIsSub = function () { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } };
 
@@ -20,7 +69,7 @@
     const w = document.getElementById('subPop');
     document.getElementById('subErr').textContent = '';
     w.hidden = false; requestAnimationFrame(() => w.classList.add('show'));
-    setTimeout(() => document.getElementById('subEmail').focus(), 250);
+    loadGoogle();
   };
   function close() {
     const w = document.getElementById('subPop');
@@ -40,10 +89,7 @@
         body: JSON.stringify({ p_email: email, p_source: 'vertical' }),
       });
       if (!r.ok) throw new Error(r.status);
-      try { localStorage.setItem(KEY, JSON.stringify({ email, at: Date.now() })); } catch (x) {}
-      close();
-      const cb = after; after = null;
-      if (cb) setTimeout(cb, 260);
+      done(email);
     } catch (x) {
       err.textContent = 'সাবস্ক্রাইব সম্পন্ন হয়নি। ইন্টারনেট সংযোগ যাচাই করে আবার চেষ্টা করুন।';
     } finally { btn.disabled = false; btn.textContent = 'সাবস্ক্রাইব করে হিসাব দেখুন'; }
