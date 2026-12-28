@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <base href="../" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1210" />
+  <title>ভার্টিক্যাল সিস্টেমে বেতন (অনুমান) | জেসিও ও ওআর</title>
+  <meta name="description" content="পুরোনো স্কেলের যে ধাপ, নতুন স্কেলেও সেই ধাপ ধরে জেসিও ও ওআর সদস্যদের বেতনের অনুমান। এটি সরকারি নিয়ম বা হিসাব নয়।" />
+  <meta name="author" content="এনামুল হক — ফুলস্ট্যাক সফটওয়্যার ইঞ্জিনিয়ার" />
+  <!-- লিংক শেয়ার করলে যে প্রিভিউ দেখা যায় (Facebook, WhatsApp, Messenger, Telegram) -->
+  <!-- https://anamul-h444.github.io/jsi-2026/vertical/ ডিপ্লয়ের সময় সাইটের আসল ঠিকানায় বদলে যায় (.github/workflows/deploy.yml) -->
+  <link rel="canonical" href="https://anamul-h444.github.io/jsi-2026/vertical/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="bn_BD" />
+  <meta property="og:site_name" content="JSI-2026" />
+  <meta property="og:url" content="https://anamul-h444.github.io/jsi-2026/vertical/" />
+  <meta property="og:title" content="ভার্টিক্যাল সিস্টেমে বেতন হলে কত হতো? (সরকারি হিসাব নয়)" />
+  <meta property="og:description" content="পুরোনো স্কেলের যে ধাপ, নতুন স্কেলেও সেই ধাপ ধরে জেসিও ও ওআর সদস্যদের বেতনের অনুমান। এটি সরকারি নিয়ম বা হিসাব নয়।" />
+  <meta property="og:image" content="https://anamul-h444.github.io/jsi-2026/assets/img/og-image-v2.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="JSI-2026 বেতন ও পেনশন ক্যালকুলেটর" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ভার্টিক্যাল সিস্টেমে বেতন হলে কত হতো? (সরকারি হিসাব নয়)" />
+  <meta name="twitter:description" content="পুরোনো স্কেলের যে ধাপ, নতুন স্কেলেও সেই ধাপ ধরে জেসিও ও ওআর সদস্যদের বেতনের অনুমান। এটি সরকারি নিয়ম বা হিসাব নয়।" />
+  <meta name="twitter:image" content="https://anamul-h444.github.io/jsi-2026/assets/img/og-image-v2.jpg" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="JSI-2026" />
+  <link rel="preload" href="assets/fonts/noto-serif-bengali-bengali-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/noto-serif-bengali-bengali-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/css/style.css?v=v1" />
+  <style>#btn-install-top, #installCard, .mode-pick[hidden] { display: none !important; }</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="wrap">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+    </div>
+    <div class="brand">
+      <h1>ভার্টিক্যাল বেতন ক্যালকুলেটর</h1>
+      <p>সেনাবাহিনী · জেসিও ও ওআর</p>
+    </div>
+    <button class="icon-btn dl-btn" id="btn-install-top" title="অ্যাপ ডাউনলোড করুন" aria-label="অ্যাপ ডাউনলোড করুন">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-share" title="শেয়ার করুন" aria-label="শেয়ার করুন">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-reset" title="সব তথ্য মুছুন" aria-label="সব তথ্য মুছুন">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="dev-ribbon">
+    <div class="in">
+      <img class="avatar" src="assets/img/developer-full.jpg" alt="এনামুল হক" width="54" height="68" />
+      <div>
+        <small>ডেভেলপ করেছেন</small>
+        <b id="dev-name">এনামুল হক</b>
+        <span class="role" id="dev-role">ফুলস্ট্যাক সফটওয়্যার ইঞ্জিনিয়ার</span>
+      </div>
+      <div class="dev-links">
+        <a class="dev-fb" id="devFb" href="https://www.facebook.com/anamul.haque.22772" target="_blank" rel="noopener" aria-label="ফেসবুকে ফলো করুন"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4Z"/></svg></a>
+        <a class="dev-wa" id="devWa" href="https://wa.me/8801735547549" target="_blank" rel="noopener" aria-label="হোয়াটসঅ্যাপে যোগাযোগ"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- অ্যাপ ইনস্টলের পরামর্শ (শুধু মোবাইলে, ইনস্টল না করা থাকলে) -->
+  <div class="install-card" id="installCard" hidden>
+    <img src="assets/img/icon-192.png" alt="" width="46" height="46" />
+    <div class="ic-t">
+      <b>মোবাইলে অ্যাপ হিসেবে ইনস্টল করুন</b>
+      <small>এক চাপে খুলবে, ইন্টারনেট ছাড়াও চলবে</small>
+      <div class="ic-steps" id="installSteps" hidden></div>
+    </div>
+    <div class="ic-act">
+      <button type="button" class="ic-btn" id="installBtn">ইনস্টল</button>
+      <button type="button" class="ic-x" id="installClose" aria-label="বন্ধ করুন">×</button>
+    </div>
+  </div>
+
+  <!-- ===================== ভিউ ১: তথ্য ===================== -->
+  <section class="view active" id="view-input">
+    <div class="hero">
+      <h2>ভার্টিক্যাল সিস্টেমে হলে আপনার <em>বেতন ও পেনশন</em> কত হতো</h2>
+      <p>নিচের তথ্যগুলো দিন আর জেনে নিন –</p>
+      <ul class="hero-list">
+        <li>জুলাই ২০২৬ থেকে জানুয়ারি ২০২৮ পর্যন্ত প্রতিটি ধাপের মূল বেতন ও ভাতাসহ সম্ভাব্য হিসাব জানুন।</li>
+        <li>পেনশনের সম্ভাব্য হিসাব জানুন।</li>
+        <li>পিডিএফ আকারে সমস্ত তথ্য ডাউনলোড করুন।</li>
+      </ul>
+    </div>
+
+    <div class="notice" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg>
+      <div><b>এটি সরকারি হিসাব নয়।</b> পুরোনো স্কেলের যে ধাপে আছেন, নতুন স্কেলেও সেই ধাপ ধরলে কত হতো — শুধু তার অনুমান। আপনার প্রকৃত বেতন জানতে <a href="./">জেএসআই ২০২৬ ক্যালকুলেটর</a> দেখুন।</div>
+    </div>
+
+    <div class="notice info">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <div>আপনার সব তথ্য শুধু আপনার মোবাইলেই সংরক্ষিত থাকে। কোনো সার্ভারে পাঠানো হয় না।</div>
+    </div>
+
+    <div class="mode-pick" hidden role="radiogroup" aria-label="আপনি কে">
+      <div class="mode-q">আপনি কে?</div>
+      <div class="seg mode-seg" data-seg="mode">
+        <button type="button" data-v="SERVING"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/></svg>চাকরিরত সদস্য</button>
+        <button type="button" data-v="RETIRED"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>পেনশনভোগী</button>
+      </div>
+    </div>
+
+    <form id="form" autocomplete="off" onsubmit="return false">
+
+      <!-- ১. ব্যক্তিগত তথ্য -->
+      <div class="card acc open">
+        <div class="acc-head">
+          <span class="num">১</span>
+          <span class="t"><b>ব্যক্তিগত তথ্য</b><small>নাম, পদবি, জন্মতারিখ ও যোগদানের তারিখ</small></span>
+        </div>
+        <div class="acc-body"><div><div class="acc-inner">
+          <div class="grid">
+            <div class="field full"><label>নাম</label><input class="input" id="name" /></div>
+            <div class="field"><label>সেনা নং <span class="hint">(ঐচ্ছিক)</span></label><input class="input" id="baNo" inputmode="numeric" /></div>
+            <div class="field"><label>ইউনিট <span class="hint">(ঐচ্ছিক)</span></label><input class="input" id="unit" /></div>
+            <div class="field full"><label>বর্তমান পদবি <span class="req">*</span></label><select class="input" id="rank"></select></div>
+            <div class="field full"><label>জন্মতারিখ <span class="req">*</span></label><input class="input date-in" type="text" inputmode="numeric" maxlength="10" placeholder="দিন-মাস-বছর" autocomplete="off" id="dob" /></div>
+            <div class="field full"><label>চাকরিতে যোগদান <span class="req">*</span></label><input class="input date-in" type="text" inputmode="numeric" maxlength="10" placeholder="দিন-মাস-বছর" autocomplete="off" id="joinDate" /></div>
+          </div>
+          <p class="hint" style="margin:10px 0 0">জন্মতারিখ দিয়ে চিকিৎসা ভাতা ও অবসরের সময় এককালীন পেনশন (আনুতোষিক) বের করা হয়। যোগদানের তারিখ দিয়ে প্রতিরক্ষা সার্ভিস ভাতার ধাপ ও পেনশনযোগ্য চাকরিকাল হিসাব হয়।</p>
+        </div></div></div>
+      </div>
+
+      <!-- ২. মূল বেতন (পদবি দেওয়ার পর দেখা যায়) -->
+      <div class="card acc open" id="secBasic" hidden>
+        <div class="acc-head">
+          <span class="num">২</span>
+          <span class="t"><b>৩০ জুন ২০২৬-এর মূল বেতন</b><small>জেএসআই ০১/২০১৬ অনুযায়ী আহরিত মূল বেতন</small></span>
+        </div>
+        <div class="acc-body"><div><div class="acc-inner">
+          <div class="grid">
+            <div class="field full" id="oldBasicField"><label>বর্তমান মূল বেতন (৳) <span class="req">*</span></label>
+              <select class="input" id="oldBasicSel"></select>
+              <input class="input" id="oldBasic" inputmode="numeric" placeholder="মূল বেতন লিখুন" hidden /></div>
+          </div>
+          <p class="hint" id="oldStartHint" style="margin:8px 0 0"></p>
+        </div></div></div>
+      </div>
+
+      <!-- ৩. পরিবার -->
+      <div class="card acc open">
+        <div class="acc-head">
+          <span class="num">৩</span>
+          <span class="t"><b>পরিবার</b><small>বৈবাহিক অবস্থা ও সন্তান</small></span>
+        </div>
+        <div class="acc-body"><div><div class="acc-inner">
+          <div class="field"><label>বৈবাহিক অবস্থা</label>
+            <div class="seg" data-seg="marital"><button type="button" data-v="MARRIED">বিবাহিত</button><button type="button" data-v="UNMARRIED">অবিবাহিত</button></div>
+          </div>
+          <div class="grid" style="margin-top:12px">
+            <div class="field"><label>সন্তান সংখ্যা (২৩ বছরের নিচে)</label><div class="stepper" data-step="children"><button type="button" data-d="-1">−</button><output>০</output><button type="button" data-d="1">+</button></div></div>
+            <div class="field"><label>নিবন্ধিত প্রতিবন্ধী সন্তান</label><div class="stepper" data-step="disabledChildren"><button type="button" data-d="-1">−</button><output>০</output><button type="button" data-d="1">+</button></div></div>
+          </div>
+        </div></div></div>
+      </div>
+
+      <!-- ৪. বেতন উপাদান -->
+      <div class="card acc open">
+        <div class="acc-head">
+          <span class="num">৪</span>
+          <span class="t"><b>দক্ষতা ও অন্যান্য বেতন উপাদান</b><small>দক্ষতা বেতন, ব্যাজ ও নিযুক্তি বেতন</small></span>
+        </div>
+        <div class="acc-body"><div><div class="acc-inner">
+          <div class="grid">
+            <div class="field"><label>দক্ষতা বেতন</label><select class="input" id="skill"></select></div>
+            <div class="field"><label>নিযুক্তি বেতন</label><select class="input" id="appointment"></select></div>
+            <div class="field"><label>সদাচরণ ব্যাজ</label><div class="stepper" data-step="badges"><button type="button" data-d="-1">−</button><output>০</output><button type="button" data-d="1">+</button></div></div>
+            <div class="field"><label>সার্ভিস ওয়ার্ডিনেস বেতন (৳)</label><input class="input" id="serviceWardenship" inputmode="numeric" placeholder="না থাকলে ফাঁকা" /></div>
+          </div>
+          <div class="field"><label>বিশেষ দক্ষতা বেতন <span class="hint">(থাকলে নির্বাচন করুন)</span></label><div class="chips" id="specials"></div></div>
+          <div class="field"><label>অন্যান্য নতুন ভাতা (৳/মাস)</label><input class="input" id="otherNew" inputmode="numeric" placeholder="ঐচ্ছিক" /></div>
+        </div></div></div>
+      </div>
+
+      <!-- ৫. জিপিএফ কর্তন -->
+      <div class="card acc open">
+        <div class="acc-head">
+          <span class="num">৫</span>
+          <span class="t"><b>জিপিএফ কর্তন</b><small>শতাংশ অথবা টাকার অঙ্ক — যেকোনো একটি দিন</small></span>
+        </div>
+        <div class="acc-body"><div><div class="acc-inner">
+          <div class="gpf-pair">
+            <div class="field"><label>শতাংশ (%)</label><input class="input" id="gpfPct" inputmode="decimal" placeholder="যেমন: ১০" /></div>
+            <span class="gpf-or">অথবা</span>
+            <div class="field"><label>মাসিক অঙ্ক (৳)</label><input class="input" id="gpfAmt" inputmode="numeric" placeholder="যেমন: ৩,০০০" /></div>
+          </div>
+          <p class="hint" id="gpfHint">মূল বেতনের ৫% থেকে ২৫% পর্যন্ত। কিছু না দিলে ৫% ধরা হবে।</p>
+        </div></div></div>
+      </div>
+
+      <div class="form-submit">
+        <button type="button" class="btn btn-primary btn-block" id="btn-calc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4"/></svg>
+          সাবমিট করুন
+        </button>
+      </div>
+    </form>
+
+    <!-- ===== পেনশনভোগী (১ জুলাই ২০২৬-এর আগে অবসরপ্রাপ্ত) ===== -->
+    <div id="penForm" hidden>
+      <div class="card pen-card">
+        <div class="pen-head">
+          <span class="num">১</span>
+          <div><b>পেনশনের তথ্য</b><small>১ জুলাই ২০২৬-এর আগে অবসরপ্রাপ্তদের জন্য</small></div>
+        </div>
+        <div class="field"><label>পেনশনভোগীর নাম <span class="hint">(ঐচ্ছিক)</span></label><input class="input" id="penName" placeholder="যেমন: মোঃ আব্দুল করিম" /></div>
+        <div class="field"><label>পেনশনের ধরন</label>
+          <div class="seg" data-seg="penType"><button type="button" data-v="SELF">নিজের পেনশন</button><button type="button" data-v="FAMILY">পারিবারিক পেনশন</button></div>
+        </div>
+        <div class="field"><label>৩০ জুন ২০২৬ তারিখে মাসিক নিট পেনশন (৳) <span class="req">*</span></label>
+          <input class="input pen-big" id="penNet" inputmode="numeric" placeholder="যেমন: ১৫০০০" />
+          <span class="hint">পেনশন বই বা ব্যাংকের হিসাবে জুন ২০২৬-এ যত টাকা মাসিক পেনশন পেয়েছেন (চিকিৎসা ভাতা ছাড়া)</span>
+        </div>
+        <div class="field"><label>পেনশনভোগীর জন্মতারিখ <span class="req">*</span></label><input class="input date-in" type="text" inputmode="numeric" maxlength="10" placeholder="দিন-মাস-বছর" autocomplete="off" id="penDob" /></div>
+        <div class="grid" style="margin-top:12px">
+          <div class="field"><label>রেশন: প্রাপ্তবয়স্ক সদস্য</label><div class="stepper" data-step="penAdults"><button type="button" data-d="-1">−</button><output>০</output><button type="button" data-d="1">+</button></div></div>
+          <div class="field"><label>রেশন: ১২ বছরের নিচের সন্তান</label><div class="stepper" data-step="penChildren"><button type="button" data-d="-1">−</button><output>০</output><button type="button" data-d="1">+</button></div></div>
+        </div>
+        <p class="hint" style="margin:10px 0 0">নিজেসহ পরিবারের প্রাপ্তবয়স্ক সদস্য গুনুন। ১২ বছর ও তার বেশি বয়সী সন্তানও প্রাপ্তবয়স্ক হিসেবে ধরা হয়।</p>
+      </div>
+      <div class="form-submit">
+        <button type="button" class="btn btn-primary btn-block" id="btn-pen-calc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h4"/></svg>
+          পেনশন হিসাব করুন
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ভিউ ২: বেতন ===================== -->
+  <section class="view" id="view-salary">
+    <div id="salary-out"></div>
+  </section>
+
+  <!-- ===================== ভিউ ৩: অবসর ===================== -->
+  <section class="view" id="view-pension">
+    <div class="card retired-note">
+      <div class="empty">
+        <div class="em">👴</div>
+        <b>আপনি পেনশনভোগী হিসেবে তথ্য দিয়েছেন</b>
+        <p>এই অংশটি চাকরিরত সদস্যদের ভবিষ্যৎ পেনশনের জন্য। আপনার নতুন পেনশনের হিসাব "পেনশন" ট্যাবে দেখুন।</p>
+        <button class="btn btn-primary" onclick="document.querySelector('[data-view=salary]').click()">আমার পেনশনের হিসাব</button>
+      </div>
+    </div>
+    <div class="hero">
+      <span class="chip">★ অবসর ও পেনশন</span>
+      <h2>অবসরে আপনার <em>সম্ভাব্য পেনশন</em></h2>
+      <p>অবসরের সম্ভাব্য তারিখ ও তখনকার পদবি দিন। পথে কোনো পদোন্নতির সম্ভাবনা থাকলে সেটাও যোগ করুন।</p>
+    </div>
+    <div class="card">
+      <div class="grid">
+        <div class="field full"><label>পেনশনে যাওয়ার সম্ভাব্য তারিখ <span class="req">*</span></label><input class="input date-in" type="text" inputmode="numeric" maxlength="10" placeholder="দিন-মাস-বছর" autocomplete="off" id="retireDate" /></div>
+      </div>
+      <div class="field"><label>সম্ভাব্য পদোন্নতি (তারিখসহ)</label>
+        <div id="promoList"></div>
+        <button type="button" class="btn btn-ghost btn-block" id="btn-add-promo" style="height:46px;margin-top:10px;font-size:14.5px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> পদোন্নতি যোগ করুন
+        </button>
+      </div>
+      <div class="grid" style="margin-top:12px">
+        <div class="field"><label>রেশন: প্রাপ্তবয়স্ক সদস্য</label><div class="stepper" data-step="rationAdults"><button type="button" data-d="-1">−</button><output>০</output><button type="button" data-d="1">+</button></div></div>
+        <div class="field"><label>রেশন: ১২ বছরের নিচের সন্তান</label><div class="stepper" data-step="rationChildren"><button type="button" data-d="-1">−</button><output>০</output><button type="button" data-d="1">+</button></div></div>
+      </div>
+      <p class="hint" style="margin:10px 0 0">নিজেসহ পরিবারের প্রাপ্তবয়স্ক সদস্য গুনুন। ১২ বছর ও তার বেশি বয়সী সন্তানও প্রাপ্তবয়স্ক হিসেবে ধরা হয়।</p>
+      <button type="button" class="btn btn-green btn-block" id="btn-pension" style="margin-top:16px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg> পেনশন হিসাব করুন
+      </button>
+    </div>
+    <div id="pension-out"></div>
+  </section>
+
+  <!-- ===================== ভিউ ৪: রিপোর্ট ===================== -->
+  <section class="view" id="view-report">
+    <div class="hero">
+      <span class="chip">★ পিডিএফ রিপোর্ট</span>
+      <h2>সম্পূর্ণ হিসাব <em>পিডিএফ আকারে</em> ডাউনলোড করুন</h2>
+      <p>প্রতিটি রিপোর্টে বিস্তারিত হিসাব, সূত্র ও প্রযোজ্য অনুচ্ছেদের উল্লেখ থাকে।</p>
+    </div>
+    <button class="report-btn pen-only" data-report="retired" hidden>
+      <span class="ri g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg></span>
+      <span class="rt"><b>পেনশনভোগীর রিপোর্ট (জুলাই ২০২৬ – জানুয়ারি ২০২৮)</b><small>নতুন নিট পেনশন, প্রতিটি ধাপের বৃদ্ধি, চিকিৎসা ও রেশন ভাতা এবং বার্ষিক ভাতা</small></span>
+    </button>
+    <button class="report-btn serv-only" data-report="salary">
+      <span class="ri g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg></span>
+      <span class="rt"><b>বেতন রিপোর্ট (জুলাই ২০২৬ – জানুয়ারি ২০২৮)</b><small>বেতন নির্ধারণ, চার ধাপের মূল বেতন, বৃদ্ধি, ভাতা, কর্তন ও হাতে পাওয়া বেতন</small></span>
+    </button>
+    <button class="report-btn serv-only" data-report="pension">
+      <span class="ri g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg></span>
+      <span class="rt"><b>অবসর ও পেনশন রিপোর্ট</b><small>শেষ মূল বেতন, মাসিক পেনশন, এককালীন আনুতোষিক, ছুটি নগদায়ন ও অন্যান্য সুবিধা</small></span>
+    </button>
+    <button class="report-btn serv-only" data-report="all">
+      <span class="ri g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h10l6 6v10a0 0 0 0 1 0 0H4z"/><path d="M8 13h8M8 17h5M14 4v6h6"/></svg></span>
+      <span class="rt"><b>সম্পূর্ণ রিপোর্ট (সব একসাথে)</b><small>বেতন ও পেনশনের সব হিসাব একটি পিডিএফে</small></span>
+    </button>
+    <div class="notice" style="margin-top:6px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <div>রিপোর্ট তৈরির আগে "তথ্য" অংশে প্রয়োজনীয় তথ্য দিন। পেনশন রিপোর্টের জন্য "অবসর" অংশে অবসরের তারিখও দিতে হবে।</div>
+    </div>
+  </section>
+
+  <div class="share-card">
+    <div class="sc-t"><b>সহকর্মীদের সাথে শেয়ার করুন</b><small>তারাও জানুক নতুন স্কেলে তাদের বেতন ও পেনশন কত হবে</small></div>
+    <button type="button" class="btn btn-green" id="btn-share2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+      শেয়ার করুন
+    </button>
+  </div>
+
+  <div id="adList"></div>
+
+  <footer class="footer">
+    <img class="dev-photo" src="assets/img/developer-full.jpg" alt="এনামুল হক" width="100" height="127" loading="lazy" />
+    <div>ডিজাইন ও ইঞ্জিনিয়ারিং</div>
+    <div class="devname">এনামুল হক</div>
+    <div>ফুলস্ট্যাক সফটওয়্যার ইঞ্জিনিয়ার</div>
+    <div class="contact-pills">
+      <a class="wa-pill" id="footWa" href="https://wa.me/8801735547549" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg><span>হোয়াটসঅ্যাপ: <b id="footWaNum">০১৭৩৫-৫৪৭৫৪৯</b></span></a>
+      <a class="wa-pill fb-pill" id="footFb" href="https://www.facebook.com/anamul.haque.22772" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4Z"/></svg><span>ফেসবুক</span></a>
+    </div>
+<div style="margin-top:10px;font-size:11.5px;color:var(--dim)">এটি সরকারি হিসাব নয়; ভার্টিক্যাল পদ্ধতির অনুমান মাত্র। চূড়ান্ত বেতন ও পেনশন সংশ্লিষ্ট পে-অফিস (iBAS++) কর্তৃক নির্ধারিত হবে।</div>
+  </footer>
+</main>
+
+<!-- তালিকা থেকে বাছাই (ড্রপডাউনের বদলে ডার্ক থিমের তালিকা) -->
+<div class="pick-sheet" id="pickSheet" hidden>
+  <div class="ps-panel" role="dialog" aria-modal="true" aria-labelledby="psTitle">
+    <div class="ps-head"><b id="psTitle"></b><button type="button" class="ss-x" id="psClose" aria-label="বন্ধ করুন">×</button></div>
+    <div class="ps-list" id="psList" role="listbox"></div>
+  </div>
+</div>
+
+<!-- নিশ্চিতকরণ বাক্স -->
+<div class="cf-modal" id="confirmBox" hidden>
+  <div class="cf-panel" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cfText">
+    <div class="cf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></div>
+    <h3 id="cfTitle"></h3>
+    <p id="cfText"></p>
+    <div class="cf-btns">
+      <button type="button" class="btn btn-ghost" id="cfCancel">বাতিল</button>
+      <button type="button" class="btn cf-danger" id="cfOk"></button>
+    </div>
+  </div>
+</div>
+
+<div class="share-sheet" id="shareSheet" hidden>
+  <div class="ss-panel" role="dialog" aria-label="শেয়ার করুন">
+    <div class="ss-head"><b>শেয়ার করুন</b><button type="button" class="ss-x" id="shareClose" aria-label="বন্ধ করুন">×</button></div>
+    <div class="ss-grid">
+      <a id="sh-wa" target="_blank" rel="noopener"><span class="ss-ic wa">W</span>WhatsApp</a>
+      <a id="sh-fb" target="_blank" rel="noopener"><span class="ss-ic fb">f</span>Facebook</a>
+      <a id="sh-ms" target="_blank" rel="noopener"><span class="ss-ic ms">m</span>Messenger</a>
+      <a id="sh-tg" target="_blank" rel="noopener"><span class="ss-ic tg">t</span>Telegram</a>
+    </div>
+    <button type="button" class="btn btn-ghost btn-block" id="sh-copy">লিংক কপি করুন</button>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <div class="wrap">
+    <span class="nav-ind" id="navInd"></span>
+    <button class="nav-btn active" data-view="input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>তথ্য</button>
+    <button class="nav-btn" data-view="salary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 10v5M18 10v5"/></svg>বেতন</button>
+    <button class="nav-btn" data-view="pension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg>অবসর</button>
+    <button class="nav-btn" data-view="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>রিপোর্ট</button>
+  </div>
+</nav>
+
+<div class="fb-pop-wrap" id="fbPop" hidden>
+  <div class="fb-pop" role="dialog" aria-modal="true" aria-labelledby="fbPopTitle">
+    <button type="button" class="fb-pop-x" id="fbPopX" aria-label="বন্ধ করুন">×</button>
+    <div class="fb-pop-ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg>আপনার রিপোর্ট ডাউনলোড হচ্ছে</div>
+    <p id="fbPopTitle">জেএসআই সংশোধনী ও বকেয়ার নতুন আপডেট মিস করতে না চাইলে ফেসবুকে ফলো করুন</p>
+    <div class="fb-pop-btns">
+      <a class="fb-btn" id="fbPopGo" target="_blank" rel="noopener">ফলো করুন</a>
+      <button type="button" class="fb-later" id="fbPopLater">পরে</button>
+    </div>
+  </div>
+</div>
+<div class="fb-pop-wrap" id="adPop" hidden>
+  <div class="fb-pop ad-pop" role="dialog" aria-modal="true" aria-label="বিজ্ঞাপন">
+    <button type="button" class="fb-pop-x" id="adPopX" aria-label="বন্ধ করুন">×</button>
+    <span class="ap-tag">বিজ্ঞাপন</span>
+    <a id="adPopImgLink" target="_blank" rel="noopener"><img id="adPopImg" alt="" width="760" height="760" /></a>
+    <div class="fb-pop-btns">
+      <a class="fb-btn ad-go" id="adPopGo" target="_blank" rel="noopener"></a>
+      <button type="button" class="fb-later" id="adPopLater">পরে</button>
+    </div>
+  </div>
+</div>
+<div class="fb-pop-wrap" id="installSheet" hidden>
+  <div class="fb-pop inst-pop" role="dialog" aria-modal="true" aria-labelledby="instTitle">
+    <button type="button" class="fb-pop-x" id="instX" aria-label="বন্ধ করুন">×</button>
+    <div class="inst-head"><img src="assets/img/icon-192.png" alt="" width="52" height="52" /><div><b id="instTitle">JSI-2026 অ্যাপ ডাউনলোড</b><small>এক চাপে খুলবে, ইন্টারনেট ছাড়াও চলবে</small></div></div>
+    <div id="instBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay"><div class="loader"><div class="spinner"></div><div id="overlay-text">পিডিএফ তৈরি হচ্ছে…</div></div></div>
+<div id="pdf-stage" aria-hidden="true"></div>
+
+<script src="assets/js/data.js?v=v1"></script>
+<script src="assets/js/calc.js?v=v1"></script>
+<script src="vertical/vertical.js?v=v1"></script>
+<script src="vertical/app.js?v=v1"></script>
+<script src="assets/vendor/html2pdf.bundle.min.js" defer></script>
+<script src="assets/vendor/qrcode-generator.min.js" defer></script>
+</body>
+</html>

@@ -36,6 +36,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  // ভার্টিক্যাল কপি আলাদা; এর পাতা যেন মূল অ্যাপের অফলাইন কপির জায়গায় না বসে
+  if (new URL(req.url).pathname.includes('/vertical/')) return;
   e.respondWith(
     fetch(req).then(res => {
       if (res.ok) {
